@@ -33,7 +33,7 @@ ai/
 
 Bạn có thể chạy ứng dụng theo một trong các cách sau:
 
-#### Cách 1: Mở trực tiếp file HTML
+#### Mở trực tiếp file HTML
 1. Mở file `index.html` bằng trình duyệt web
 2. Click vào biểu tượng cài đặt (⚙️) ở góc dưới bên phải
 3. Nhập thông tin cấu hình:
@@ -41,20 +41,6 @@ Bạn có thể chạy ứng dụng theo một trong các cách sau:
    - **API URL**: `https://api.dify.ai/v1` (mặc định)
    - **User ID**: ID người dùng (tùy chọn)
 
-#### Cách 2: Sử dụng Live Server (khuyến nghị)
-1. Cài đặt Live Server extension trong VS Code
-2. Right-click vào `index.html` và chọn "Open with Live Server"
-3. Cấu hình API như cách 1
-
-#### Cách 3: Sử dụng Python Server
-```bash
-# Python 3
-python -m http.server 8000
-
-# Hoặc Python 2
-python -m SimpleHTTPServer 8000
-```
-Sau đó mở `http://localhost:8000` trong trình duyệt
 
 ### 3. Bắt đầu trò chuyện
 
@@ -143,17 +129,3 @@ npm i -g vercel
 vercel
 ```
 
-## 📄 License
-
-MIT License - Bạn có thể sử dụng và chỉnh sửa tự do.
-
-## 🤝 Đóng góp
-
-Mọi đóng góp đều được chào đón! Hãy tạo issue hoặc pull request.
-
-## 📞 Hỗ trợ
-
-Nếu gặp vấn đề, hãy:
-1. Kiểm tra console của trình duyệt
-2. Xem lại cấu hình API
-3. Tạo issue trên GitHub (nếu có)
