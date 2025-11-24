@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ChatBot với Dify</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1><i class="fas fa-robot"></i> AI ChatBot</h1>
+            <p>Trợ lý thông minh được hỗ trợ bởi Dify</p>
+        </header>
+
+        <div class="chat-container">
+            <div class="chat-messages" id="chatMessages">
+                <div class="message bot-message">
+                    <div class="message-avatar">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <div class="message-content">
+                        <p>Xin chào! Tôi là trợ lý AI của bạn. Tôi có thể giúp gì cho bạn hôm nay?</p>
+                        <span class="message-time" id="welcomeTime"></span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="chat-input-container">
+                <div class="input-wrapper">
+                    <input type="text" id="messageInput" placeholder="Nhập tin nhắn của bạn..." maxlength="500">
+                    <button id="sendButton" class="send-button">
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </div>
+                <div class="input-info">
+                    <span id="charCount">0/500</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="loading-indicator" id="loadingIndicator">
+            <div class="typing-animation">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <span>AI đang suy nghĩ...</span>
+        </div>
+    </div>
+
+    <!-- Cấu hình Modal -->
+    <div class="config-button" onclick="openConfigModal()">
+        <i class="fas fa-cog"></i>
+    </div>
+
+    <div id="configModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Cấu hình Dify API</h2>
+                <span class="close" onclick="closeConfigModal()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="difyApiKey">API Key:</label>
+                    <input type="password" id="difyApiKey" placeholder="Nhập Dify API Key">
+                    <button type="button" onclick="toggleApiKeyVisibility()" class="toggle-password">
+                        <i class="fas fa-eye" id="toggleIcon"></i>
+                    </button>
+                </div>
+                <div class="form-group">
+                    <label for="difyApiUrl">API URL:</label>
+                    <input type="url" id="difyApiUrl" placeholder="https://api.dify.ai/v1" value="https://api.dify.ai/v1">
+                </div>
+                <div class="form-group">
+                    <label for="difyUser">User ID (tùy chọn):</label>
+                    <input type="text" id="difyUser" placeholder="user-123" value="web-user">
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button onclick="saveConfig()" class="save-btn">Lưu cấu hình</button>
+                <button onclick="closeConfigModal()" class="cancel-btn">Hủy</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
