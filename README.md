@@ -26,6 +26,10 @@ Chào mừng bạn đến với ứng dụng ChatBot thông minh! Đây là mộ
 2.  Tạo hoặc chọn một ứng dụng "Chat App".
 3.  Vào mục **API Access** (Truy cập API) ở menu bên trái.
 4.  Nhấn **Create New Secret Key** để tạo API Key mới và sao chép nó.
+<img width="1794" height="643" alt="image" src="https://github.com/user-attachments/assets/bef39fe4-74ee-47dd-aa14-1f99da7a42ee" /><img width="1316" height="960" alt="image" src="https://github.com/user-attachments/assets/7f89f347-a2b1-4cf4-ab71-1f087e732226" />
+
+
+
 
 ### Bước 2: Chạy ứng dụng trên máy của bạn
 ⚠️ **Lưu ý quan trọng**: Vì lý do bảo mật của trình duyệt (CORS policy), bạn **không nên** mở trực tiếp file `index.html` (đường dẫn `file://...`). Hãy chạy qua một máy chủ web cục bộ (Local Server).
@@ -57,6 +61,8 @@ npx http-server .
 3.  Nhấn **Lưu cấu hình**.
 
 🎉 Giờ đây bạn đã có thể bắt đầu trò chuyện với AI!
+<img width="1669" height="932" alt="image" src="https://github.com/user-attachments/assets/eef522ff-b73e-4a7d-957c-6f16d9977e6d" />
+<img width="1873" height="967" alt="image" src="https://github.com/user-attachments/assets/f04af648-1a5e-4bdb-bd4a-62c28cd7ccee" />
 
 ## 🔧 Khắc phục lỗi thường gặp (Troubleshooting)
 
