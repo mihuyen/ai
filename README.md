@@ -1,131 +1,79 @@
-# ChatBot Web App với Dify
+# 🤖 Ứng dụng AI ChatBot sử dụng Dify API
 
-Ứng dụng web chatbot đơn giản sử dụng Dify API để tạo trải nghiệm trò chuyện với AI.
+Chào mừng bạn đến với ứng dụng ChatBot thông minh! Đây là một giao diện web hiện đại, được tối ưu hóa để kết nối trực tiếp với nền tảng Dify, mang lại trải nghiệm trò chuyện mượt mà và trực quan.
 
-## 🚀 Tính năng
+![Dify Chatbot](https://github.com/langgenius/dify/raw/main/web/public/logo/logo-site.png)
 
-- **Giao diện thân thiện**: Thiết kế hiện đại, responsive trên mọi thiết bị
-- **Tích hợp Dify API**: Kết nối trực tiếp với Dify để sử dụng các mô hình LLM
-- **Quản lý hội thoại**: Lưu trữ ngữ cảnh cuộc trò chuyện
-- **Cấu hình linh hoạt**: Dễ dàng thay đổi API Key và cài đặt
-- **Hiệu ứng typing**: Hiển thị trạng thái "đang nhập" khi AI suy nghĩ
-- **Gợi ý nhanh**: Các câu hỏi mẫu để bắt đầu trò chuyện
+## ✨ Tính năng nổi bật
 
-## 📁 Cấu trúc dự án
+*   **🎨 Giao diện người dùng hiện đại**: Thiết kế đẹp mắt với hiệu ứng gradient, avatar tùy chỉnh và bong bóng chat theo phong cách hiện đại.
+*   **⚡ Phản hồi tức thì**: Hiệu ứng "đang nhập" (typing animation) giúp cuộc trò chuyện trở nên tự nhiên hơn.
+*   **⚙️ Cấu hình linh hoạt**: Dễ dàng nhập và thay đổi **API Key**, **API URL** ngay trên giao diện mà không cần sửa code.
+*   **📱 Responsive toàn diện**: Hoạt động mượt mà trên cả máy tính, máy tính bảng và điện thoại di động.
+*   **💡 Gợi ý thông minh**: Các nút gợi ý câu hỏi nhanh (Quick Actions) giúp bạn bắt đầu cuộc trò chuyện dễ dàng.
+*   **🌙 Xử lý lỗi thông minh**: Hiển thị thông báo rõ ràng khi gặp sự cố kết nối hoặc lỗi API.
+
+## 🛠️ Yêu cầu hệ thống
+
+*   Trình duyệt web hiện đại (Chrome, Edge, Firefox, Safari).
+*   Kết nối Internet.
+*   **Quan trọng**: Một tài khoản [Dify.ai](https://dify.ai/) và API Key từ ứng dụng của bạn.
+
+## 🚀 Hướng dẫn cài đặt và chạy ứng dụng
+
+### Bước 1: Chuẩn bị tài nguyên từ Dify
+1.  Đăng nhập vào [Dify Console](https://cloud.dify.ai/apps).
+2.  Tạo hoặc chọn một ứng dụng "Chat App".
+3.  Vào mục **API Access** (Truy cập API) ở menu bên trái.
+4.  Nhấn **Create New Secret Key** để tạo API Key mới và sao chép nó.
+
+### Bước 2: Chạy ứng dụng trên máy của bạn
+⚠️ **Lưu ý quan trọng**: Vì lý do bảo mật của trình duyệt (CORS policy), bạn **không nên** mở trực tiếp file `index.html` (đường dẫn `file://...`). Hãy chạy qua một máy chủ web cục bộ (Local Server).
+
+#### Cách 1: Sử dụng Python (Đơn giản nhất)
+Nếu máy bạn đã cài Python, mở Terminal/Command Prompt tại thư mục dự án và chạy:
+
+```bash
+python -m http.server 8000
+```
+Sau đó truy cập: `http://localhost:8000`
+
+#### Cách 2: Sử dụng VS Code Live Server
+1.  Cài đặt Extension "Live Server" trong Visual Studio Code.
+2.  Chuột phải vào file `index.html` -> chọn **"Open with Live Server"**.
+
+#### Cách 3: Sử dụng Node.js
+Nếu bạn dùng `http-server` của Node.js:
+```bash
+npx http-server .
+```
+
+### Bước 3: Cấu hình ứng dụng
+1.  Khi giao diện web hiện lên, nhấn vào nút **Cài đặt (⚙️)** ở góc dưới bên phải màn hình.
+2.  Nhập thông tin:
+    *   **API Key**: Dán key bạn đã copy ở Bước 1.
+    *   **API URL**: Giữ nguyên `https://api.dify.ai/v1` (trừ khi bạn tự host Dify).
+    *   **User ID**: Đặt tên bất kỳ để định danh người chat (ví dụ: `user-01`).
+3.  Nhấn **Lưu cấu hình**.
+
+🎉 Giờ đây bạn đã có thể bắt đầu trò chuyện với AI!
+
+## 🔧 Khắc phục lỗi thường gặp (Troubleshooting)
+
+| Lỗi | Nguyên nhân | Cách khắc phục |
+| :--- | :--- | :--- |
+| **Không phản hồi (Network Error)** | Lỗi CORS do mở file trực tiếp | Hãy chạy qua Local Server như hướng dẫn ở trên. |
+| **Lỗi 401 (Unauthorized)** | API Key sai hoặc hết hạn | Kiểm tra lại API Key trong phần Cài đặt. |
+| **Lỗi 429 (Too Many Requests)** | Quá giới hạn request | Chờ một chút hoặc nâng cấp gói dịch vụ Dify. |
+
+## 📂 Cấu trúc thư mục
 
 ```
 ai/
-├── index.html      # Giao diện chính
-├── styles.css      # Styling và responsive design
-├── script.js       # Logic xử lý chatbot
-└── README.md       # Hướng dẫn sử dụng
+├── index.html      # Giao diện chính (HTML5)
+├── styles.css      # Định dạng giao diện (CSS3 + Animation)
+├── script.js       # Logic xử lý tin nhắn và kết nối API
+└── README.md       # Tài liệu hướng dẫn này
 ```
 
-## ⚙️ Cài đặt và sử dụng
-
-### 1. Chuẩn bị API Key từ Dify
-
-- Đăng ký tài khoản tại [Dify](https://dify.ai/)
-- Tạo một ứng dụng chatbot
-- Lấy API Key từ dashboard
-
-### 2. Chạy ứng dụng
-
-Bạn có thể chạy ứng dụng theo một trong các cách sau:
-
-#### Mở trực tiếp file HTML
-1. Mở file `index.html` bằng trình duyệt web
-2. Click vào biểu tượng cài đặt (⚙️) ở góc dưới bên phải
-3. Nhập thông tin cấu hình:
-   - **API Key**: Dify API Key của bạn
-   - **API URL**: `https://api.dify.ai/v1` (mặc định)
-   - **User ID**: ID người dùng (tùy chọn)
-
-
-### 3. Bắt đầu trò chuyện
-
-- Nhập tin nhắn vào ô chat và nhấn Enter hoặc click nút gửi
-- AI sẽ phản hồi dựa trên mô hình LLM được cấu hình trong Dify
-- Sử dụng các gợi ý nhanh để bắt đầu cuộc trò chuyện
-
-## 🛠️ Tùy chỉnh
-
-### Thay đổi giao diện
-
-Chỉnh sửa file `styles.css` để thay đổi:
-- Màu sắc chủ đạo
-- Font chữ
-- Kích thước và layout
-- Hiệu ứng animation
-
-### Mở rộng tính năng
-
-Trong file `script.js`, bạn có thể:
-- Thêm xử lý các loại tin nhắn đặc biệt
-- Tích hợp với các API khác
-- Thêm tính năng lưu lịch sử chat
-- Thêm hỗ trợ file đính kèm
-
-### Cấu hình Dify nâng cao
-
-```javascript
-// Trong script.js, bạn có thể tùy chỉnh request body
-const requestBody = {
-    inputs: {}, // Thêm các input variables
-    query: message,
-    response_mode: "blocking", // hoặc "streaming"
-    conversation_id: this.conversationId,
-    user: this.userId,
-    // Thêm các tham số khác theo API Dify
-};
-```
-
-## 🔧 Xử lý lỗi thường gặp
-
-### 1. Lỗi 401 - Unauthorized
-- Kiểm tra lại API Key
-- Đảm bảo API Key còn hiệu lực
-
-### 2. Lỗi 429 - Too Many Requests
-- Bạn đã vượt quá giới hạn API
-- Chờ một thời gian rồi thử lại
-
-### 3. CORS Error
-- Sử dụng Live Server thay vì mở file trực tiếp
-- Hoặc chạy qua local server
-
-### 4. Không nhận được phản hồi
-- Kiểm tra API URL có đúng không
-- Kiểm tra kết nối mạng
-- Xem console của trình duyệt để debug
-
-## 📱 Responsive Design
-
-Ứng dụng được thiết kế responsive, hỗ trợ:
-- Desktop (1024px+)
-- Tablet (768px - 1023px)
-- Mobile (320px - 767px)
-
-## 🔒 Bảo mật
-
-- API Key được lưu trong localStorage của trình duyệt
-- Không chia sẻ API Key với người khác
-- Có thể thêm mã hóa cho API Key nếu cần
-
-## 🚀 Deploy
-
-### GitHub Pages
-1. Upload code lên GitHub repository
-2. Bật GitHub Pages trong Settings
-3. Truy cập qua URL được cung cấp
-
-### Netlify
-1. Drag & drop thư mục vào Netlify
-2. Hoặc kết nối với GitHub repository
-
-### Vercel
-```bash
-npm i -g vercel
-vercel
-```
-
+---
